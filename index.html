@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Một lời nhỏ thôi — Cậu đi chơi với tớ nhé?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg-outer:#dfd6cf;--bg-card:#f6f4ef;--bg-input:#eceae3;--bg-pill:#dce5d3;--bg-pill-hover:#cddbc0;--bg-yes:#9cc393;--bg-yes-hover:#8bb681;--text-main:#2d332c;--text-muted:#7b8078;--accent-red:#d4382c;--accent-red-hover:#be2f24;--border-soft:rgba(45,51,44,.14);--shadow-card:0 22px 50px -15px rgba(45,38,32,.14),0 4px 14px -4px rgba(45,38,32,.06)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#e8e1db 0%,var(--bg-outer) 100%);font-family:'Be Vietnam Pro',sans-serif;color:var(--text-main);padding:20px 16px;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(rgba(60,50,40,.12) 1px,transparent 0);background-size:18px 18px;z-index:0}
+.wrapper{position:relative;z-index:2;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.top-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:999px;border:1px solid rgba(180,125,118,.42);background:rgba(246,244,239,.72);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8c6660;user-select:none;cursor:default}
+.top-badge svg{width:12px;height:12px;stroke:var(--accent-red);fill:rgba(212,56,44,.15)}
+.card{width:100%;background-color:var(--bg-card);border-radius:26px;padding:36px 28px 34px;box-shadow:var(--shadow-card);border:1px solid rgba(255,255,255,.7);position:relative;overflow:hidden}
+.screen{display:none;flex-direction:column;align-items:center;text-align:center;animation:fadeSlideIn .38s ease forwards}
+.screen.active{display:flex}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px}
+.headline{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,8vw,41px);font-weight:600;line-height:1.15;color:var(--text-main)}
+.headline .accent{color:var(--accent-red);font-style:italic}
+.subtext{margin-top:12px;font-size:13.5px;color:var(--text-muted);min-height:20px}
+.flower-wrap{margin:22px 0 26px;width:128px;height:132px;display:flex;align-items:center;justify-content:center}
+.flower-svg{width:100%;height:100%;overflow:visible;animation:gentleSway 5.5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes gentleSway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(2.2deg)}}
+.ask-actions{width:100%;display:flex;align-items:center;justify-content:center;gap:14px;position:relative;min-height:56px}
+.btn-yes{flex:1;height:54px;border:none;border-radius:16px;background-color:var(--bg-yes);color:#1f2b1e;font-family:inherit;font-size:15.5px;font-weight:700;letter-spacing:.08em;cursor:pointer;box-shadow:0 6px 16px -4px rgba(114,158,104,.45);transition:transform .2s ease,background-color .2s ease;z-index:2}
+.btn-yes:hover{background-color:var(--bg-yes-hover)}
+.btn-no{height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(212,56,44,.16);background-color:#f3ece7;color:var(--accent-red);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none;transition:left .28s cubic-bezier(.34,1.56,.64,1),top .28s cubic-bezier(.34,1.56,.64,1);z-index:10;white-space:nowrap}
+.btn-no.escaped{position:absolute;box-shadow:0 8px 18px rgba(45,38,32,.12)}
+.confirmed-note{margin-top:6px;margin-bottom:20px;font-size:14px;color:var(--text-muted)}
+.btn-plan-next{width:100%;max-width:280px;height:50px;border:none;border-radius:15px;background-color:var(--accent-red);color:#fffaf8;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 22px -6px rgba(212,56,44,.45)}
+.schedule-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;text-align:left}
+.field-group{display:flex;flex-direction:column;gap:7px}
+.field-label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);padding-left:2px}
+.picker-trigger{width:100%;height:46px;padding:0 12px;border-radius:13px;border:1px solid rgba(45,51,44,.12);background-color:var(--bg-input);color:var(--text-main);font-family:inherit;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;text-align:left}
+.picker-trigger.open{background-color:#fff;border-color:var(--bg-yes-hover);box-shadow:0 0 0 3px rgba(156,195,147,.28)}
+.picker-trigger .val-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.picker-trigger .val-text.placeholder{color:#8b9088;font-weight:400}
+.picker-trigger svg{width:15px;height:15px;flex-shrink:0;stroke:var(--text-muted)}
+.picker-drawer-wrap{width:100%;display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .3s ease,opacity .24s ease,margin-top .3s ease}
+.picker-drawer-wrap.open{grid-template-rows:1fr;opacity:1;margin-top:12px}
+.picker-drawer-inner{overflow:hidden}
+.picker-panel{background:#fff;border:1px solid rgba(45,51,44,.11);border-radius:18px;padding:14px;box-shadow:0 12px 26px -10px rgba(45,38,32,.12);text-align:left}
+.quick-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed rgba(45,51,44,.1);scrollbar-width:none}
+.quick-row::-webkit-scrollbar{display:none}
+.quick-chip{padding:5px 10px;border-radius:999px;border:1px solid rgba(45,51,44,.1);background:#f4f2ec;color:var(--text-main);font-family:inherit;font-size:11.5px;font-weight:500;white-space:nowrap;cursor:pointer}
+.quick-chip.active{background:var(--bg-yes);color:#192618;border-color:transparent;font-weight:600}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-month-title{font-size:13px;font-weight:700}
+.cal-nav-btn{width:28px;height:28px;border-radius:8px;border:1px solid rgba(45,51,44,.1);background:#f6f4ef;cursor:pointer}
+.cal-weekdays,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal-weekdays{font-size:10.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px}
+.cal-days{gap:3px}
+.cal-day{aspect-ratio:1;border:none;border-radius:10px;background:transparent;font-family:inherit;font-size:12.5px;font-weight:500;color:var(--text-main);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+.cal-day.today::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--accent-red)}
+.cal-day.selected{background:var(--bg-yes);color:#162415;font-weight:700}
+.cal-day:disabled{color:#c5c7c1;cursor:not-allowed}
+.time-columns{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.time-col-label{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text-muted);text-align:center;margin-bottom:6px}
+.time-scroll{height:132px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px;background:#f6f4ef;border-radius:12px}
+.time-item{border:none;border-radius:9px;padding:7px 6px;background:transparent;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-align:center;flex-shrink:0}
+.time-item.selected{background:var(--bg-yes);color:#162415;font-weight:700}
+.time-colon{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text-muted);padding-top:18px}
+.picker-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid rgba(45,51,44,.07)}
+.picker-hint{font-size:11.5px;color:var(--text-muted)}
+.btn-done-mini{padding:5px 13px;border-radius:999px;border:none;background:var(--text-main);color:#fff;font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.plan-section{width:100%;margin-top:20px}
+.plan-title{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px}
+.plan-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.pill-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1.5px solid transparent;background-color:var(--bg-pill);color:var(--text-main);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.pill-btn.selected{background-color:#cde0c4;border-color:#6b9661;color:#192618;font-weight:600}
+.guest-note-grid{width:100%;display:grid;grid-template-columns:1fr 1.35fr;gap:9px;margin-top:16px}
+.text-input-soft{width:100%;height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(45,51,44,.11);background-color:var(--bg-input);color:var(--text-main);font-family:inherit;font-size:12.5px;outline:none}
+.text-input-soft:focus{background-color:#fff;border-color:var(--bg-yes-hover)}
+.btn-submit-plan{margin-top:20px;width:100%;max-width:295px;height:50px;border:none;border-radius:15px;background-color:var(--bg-yes);color:#21301f;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;opacity:.72}
+.btn-submit-plan.ready{opacity:1;background-color:#8bbd80;color:#162415;box-shadow:0 10px 20px -5px rgba(114,158,104,.5)}
+.ticket-box{width:100%;margin-top:20px;padding:18px;border-radius:18px;background:#fff;border:1.5px dashed rgba(45,51,44,.18);text-align:left}
+.ticket-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(45,51,44,.06);font-size:13.5px}
+.ticket-row:last-child{border-bottom:none}
+.ticket-key{color:var(--text-muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.ticket-val{font-weight:600;text-align:right}
+.ticket-actions{margin-top:18px;display:flex;gap:10px;width:100%}
+.btn-copy{flex:1;height:46px;border:none;border-radius:14px;background:var(--text-main);color:#f6f4ef;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn-reset{height:46px;padding:0 16px;border:1px solid var(--border-soft);border-radius:14px;background:transparent;color:var(--text-muted);font-family:inherit;font-size:13px;cursor:pointer}
+.floating-heart{position:fixed;font-size:24px;pointer-events:none;z-index:999;animation:floatUp 1.8s ease forwards}
+@keyframes floatUp{0%{opacity:0;transform:translateY(12px) scale(.4)}20%{opacity:1;transform:translateY(-15px) scale(1.1)}100%{opacity:0;transform:translateY(-170px) scale(.85)}}
+@keyframes gentleShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.shake{animation:gentleShake .34s ease}
+.admin-corner-btn{position:fixed;bottom:14px;right:14px;z-index:30;width:34px;height:34px;border-radius:999px;border:1px solid rgba(45,51,44,.08);background:rgba(246,244,239,.65);color:rgba(45,51,44,.4);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(34,30,26,.48);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.admin-modal{width:100%;max-width:480px;max-height:86dvh;background:var(--bg-card);border-radius:24px;border:1px solid rgba(255,255,255,.75);box-shadow:0 28px 60px -12px rgba(25,20,16,.28);padding:24px 22px;display:flex;flex-direction:column;overflow:hidden}
+.admin-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(45,51,44,.09)}
+.admin-title-group h3{font-family:'Playfair Display',serif;font-size:21px}
+.admin-title-group p{font-size:12px;color:var(--text-muted);margin-top:2px}
+.btn-close-modal{width:32px;height:32px;border-radius:10px;border:1px solid rgba(45,51,44,.12);background:#eceae3;cursor:pointer}
+.admin-login-box{padding:22px 4px 8px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.pw-input-wrap{position:relative;display:flex;align-items:center}
+.pw-input{width:100%;height:46px;padding:0 44px 0 14px;border-radius:13px;border:1px solid rgba(45,51,44,.16);background:#fff;font-family:inherit;font-size:16px;letter-spacing:.14em;text-align:center;outline:none}
+.btn-toggle-pw{position:absolute;right:10px;border:none;background:transparent;color:var(--text-muted);cursor:pointer;padding:4px}
+.pw-error{font-size:12.5px;color:var(--accent-red);min-height:18px;font-weight:500}
+.btn-admin-primary{height:44px;border:none;border-radius:13px;background:var(--text-main);color:#f6f4ef;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;flex-wrap:wrap}
+.admin-stats{font-size:12px;font-weight:600;color:#497542;background:var(--bg-pill);padding:5px 11px;border-radius:999px}
+.admin-toolbar-actions{display:flex;gap:6px}
+.btn-mini-outline{padding:5px 10px;border-radius:9px;border:1px solid rgba(45,51,44,.14);background:#fff;font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.btn-mini-danger{color:var(--accent-red);border-color:rgba(212,56,44,.22)}
+.admin-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.history-card{background:#fff;border:1px solid rgba(45,51,44,.1);border-radius:16px;padding:13px 14px;text-align:left}
+.history-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.history-guest{font-size:14px;font-weight:700}
+.history-status{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;cursor:pointer;border:none;font-family:inherit}
+.history-status.confirmed{background:#dcead7;color:#264d21}
+.history-status.pending{background:#f8e5d8;color:#9c3d18}
+.history-meta{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:12.5px}
+.history-meta span.lbl{color:var(--text-muted);font-size:11.5px}
+.history-note{margin-top:7px;padding:6px 9px;border-radius:9px;background:#f6f4ef;font-size:12px}
+.history-footer{margin-top:9px;padding-top:7px;border-top:1px dashed rgba(45,51,44,.09);display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-muted)}
+.history-item-btns{display:flex;gap:8px}
+.link-btn{border:none;background:transparent;font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.link-btn.del{color:var(--accent-red)}
+.empty-history{padding:32px 16px;text-align:center;color:var(--text-muted);font-size:13.5px;background:rgba(255,255,255,.6);border-radius:16px;border:1px dashed rgba(45,51,44,.14)}
+@media(max-width:400px){.card{padding:30px 20px 28px}.schedule-grid,.guest-note-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="top-badge" id="topBadge">
+    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9m-4.5 3a4.5 4.5 0 1 0 4.5 4.5M7.5 12H9m7.5 0a4.5 4.5 0 1 1-4.5 4.5m4.5-4.5H15m-3 4.5V15"/><circle cx="12" cy="12" r="2.2"/></svg>
+    <span>BUILD WITH EAZO</span>
+  </div>
+  <main class="card" id="mainCard">
+    <section class="screen active" id="screenAsk">
+      <div class="eyebrow">MỘT LỜI NHỎ THÔI</div>
+      <h1 class="headline">Cậu đi <span class="accent">chơi</span><br>với tớ nhé?</h1>
+      <p class="subtext" id="teaseText">Bắt được nút Không nếu cậu có thể.</p>
+      <div class="flower-wrap">
+        <svg class="flower-svg" viewBox="0 0 140 145" fill="none">
+          <path d="M72 78 C71 98, 70 118, 69 138" stroke="#6f7a68" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M70 112 C84 108, 96 98, 94 89 C92 81, 79 86, 70 112 Z" fill="#c7d5be" fill-opacity=".78" stroke="#6f7a68" stroke-width="1.15"/>
+          <path d="M68 65 C55 44, 62 20, 74 22 C86 24, 83 49, 68 65 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M72 67 C91 54, 116 61, 114 73 C112 85, 87 82, 72 67 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M70 71 C86 89, 83 115, 71 115 C59 115, 57 89, 70 71 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M66 69 C50 85, 25 81, 26 69 C27 57, 52 56, 66 69 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M66 65 C46 54, 41 29, 52 24 C63 19, 72 44, 66 65 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <circle cx="69" cy="68" r="2.6" fill="#9c5e54" fill-opacity=".7"/>
+        </svg>
+      </div>
+      <div class="ask-actions" id="askActions">
+        <button type="button" class="btn-yes" id="btnYes">CÓ</button>
+        <button type="button" class="btn-no" id="btnNo">Không</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenConfirmed">
+      <div class="eyebrow">CHỐT ĐƠN THÀNH CÔNG</div>
+      <h1 class="headline">Yay — mình <span class="accent">hẹn hò</span> nhé.</h1>
+      <div class="flower-wrap" style="margin:24px 0 16px">
+        <svg class="flower-svg" viewBox="0 0 140 145" fill="none">
+          <path d="M72 78 C71 98, 70 118, 69 138" stroke="#6f7a68" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M70 112 C84 108, 96 98, 94 89 C92 81, 79 86, 70 112 Z" fill="#c7d5be" fill-opacity=".82" stroke="#6f7a68" stroke-width="1.15"/>
+          <path d="M68 65 C55 44, 62 20, 74 22 C86 24, 83 49, 68 65 Z" fill="#e5b3a8" fill-opacity=".68" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M72 67 C91 54, 116 61, 114 73 C112 85, 87 82, 72 67 Z" fill="#e5b3a8" fill-opacity=".68" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M70 71 C86 89, 83 115, 71 115 C59 115, 57 89, 70 71 Z" fill="#e5b3a8" fill-opacity=".68" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M66 69 C50 85, 25 81, 26 69 C27 57, 52 56, 66 69 Z" fill="#e5b3a8" fill-opacity=".68" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M66 65 C46 54, 41 29, 52 24 C63 19, 72 44, 66 65 Z" fill="#e5b3a8" fill-opacity=".68" stroke="#8f6760" stroke-width="1.15"/>
+          <circle cx="69" cy="68" r="2.8" fill="#d4382c" fill-opacity=".75"/>
+        </svg>
+      </div>
+      <p class="confirmed-note">Thấy chưa? Đâu có khó chút nào đâu 💛</p>
+      <button type="button" class="btn-plan-next" id="btnToPlan">Giờ mình lên lịch nha → 💌</button>
+    </section>
+
+    <section class="screen" id="screenPlan">
+      <div class="eyebrow">CHỐT LỊCH CHÍNH THỨC</div>
+      <h1 class="headline">Chọn <span class="accent">ngày,</span><br><span class="accent">giờ</span> & kế hoạch</h1>
+      <div class="schedule-grid">
+        <div class="field-group">
+          <label class="field-label">NGÀY NÀO NHỈ?</label>
+          <button type="button" class="picker-trigger" id="dateTrigger">
+            <span class="val-text placeholder" id="dateDisplayText">Chọn ngày...</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
+        </div>
+        <div class="field-group">
+          <label class="field-label">MẤY GIỜ NHÉ?</label>
+          <button type="button" class="picker-trigger" id="timeTrigger">
+            <span class="val-text placeholder" id="timeDisplayText">Chọn giờ...</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="picker-drawer-wrap" id="dateDrawer">
+        <div class="picker-drawer-inner">
+          <div class="picker-panel">
+            <div class="quick-row" id="quickDateRow">
+              <button type="button" class="quick-chip" data-offset="0">Hôm nay</button>
+              <button type="button" class="quick-chip" data-offset="1">Ngày mai</button>
+              <button type="button" class="quick-chip" data-weekday="6">Thứ 7 tới</button>
+              <button type="button" class="quick-chip" data-weekday="0">Chủ nhật tới</button>
+            </div>
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn" id="calPrev">‹</button>
+              <span class="cal-month-title" id="calMonthTitle">Tháng 12, 2026</span>
+              <button type="button" class="cal-nav-btn" id="calNext">›</button>
+            </div>
+            <div class="cal-weekdays"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+            <div class="cal-days" id="calDaysGrid"></div>
+            <div class="picker-footer">
+              <span class="picker-hint" id="calHintText">Chạm vào một ngày trên lịch</span>
+              <button type="button" class="btn-done-mini" id="closeDateBtn">Xong</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="picker-drawer-wrap" id="timeDrawer">
+        <div class="picker-drawer-inner">
+          <div class="picker-panel">
+            <div class="quick-row" id="quickTimeRow">
+              <button type="button" class="quick-chip" data-time="17:00">17:00 Chiều</button>
+              <button type="button" class="quick-chip" data-time="18:30">18:30 Tối</button>
+              <button type="button" class="quick-chip" data-time="19:30">19:30 Tối</button>
+              <button type="button" class="quick-chip" data-time="20:00">20:00 Tối</button>
+            </div>
+            <div class="time-columns">
+              <div><div class="time-col-label">Giờ</div><div class="time-scroll" id="hourScroll"></div></div>
+              <div class="time-colon">:</div>
+              <div><div class="time-col-label">Phút</div><div class="time-scroll" id="minuteScroll"></div></div>
+            </div>
+            <div class="picker-footer">
+              <span class="picker-hint" id="timeHintText">Khung giờ đẹp để gặp nhau</span>
+              <button type="button" class="btn-done-mini" id="closeTimeBtn">Xong</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-section">
+        <div class="plan-title">KẾ HOẠCH CỦA TỤI MÌNH</div>
+        <div class="plan-pills" id="planPills">
+          <button type="button" class="pill-btn" data-plan="☕ Đi cà phê chill">☕ Đi cà phê</button>
+          <button type="button" class="pill-btn" data-plan="🎬 Đi xem phim">🎬 Xem phim</button>
+          <button type="button" class="pill-btn" data-plan="🍝 Ăn tối cùng nhau">🍝 Ăn tối</button>
+          <button type="button" class="pill-btn" data-plan="🌳 Đi dạo công viên">🌳 Dạo công viên</button>
+          <button type="button" class="pill-btn" data-plan="🍸 Làm vài ly chill">🍸 Đồ uống</button>
+          <button type="button" class="pill-btn" data-plan="🎁 Tùy cậu bất ngờ">🎁 Tạo bất ngờ</button>
+        </div>
+      </div>
+
+      <div class="guest-note-grid">
+        <input type="text" class="text-input-soft" id="guestNameInput" placeholder="Tên của cậu (tùy chọn)" maxlength="40" />
+        <input type="text" class="text-input-soft" id="guestNoteInput" placeholder="Lời nhắn nhỏ cho tớ..." maxlength="100" />
+      </div>
+
+      <button type="button" class="btn-submit-plan" id="btnConfirmDetails"><span id="submitBtnText">Chọn ngày, giờ & kế hoạch ✍️</span></button>
+    </section>
+
+    <section class="screen" id="screenSummary">
+      <div class="eyebrow">VÉ HẸN HÒ ĐÃ LƯU</div>
+      <h1 class="headline">Chốt kèo <span class="accent">thành công!</span></h1>
+      <p class="subtext">Lịch hẹn đã được ghi lại, chuẩn bị tinh thần nhé ✨</p>
+      <div class="ticket-box">
+        <div class="ticket-row" id="summaryGuestRow" style="display:none"><span class="ticket-key">Người hẹn</span><span class="ticket-val" id="summaryGuest">—</span></div>
+        <div class="ticket-row"><span class="ticket-key">Ngày hẹn</span><span class="ticket-val" id="summaryDate">—</span></div>
+        <div class="ticket-row"><span class="ticket-key">Thời gian</span><span class="ticket-val" id="summaryTime">—</span></div>
+        <div class="ticket-row"><span class="ticket-key">Kế hoạch</span><span class="ticket-val" id="summaryPlan">—</span></div>
+        <div class="ticket-row" id="summaryNoteRow" style="display:none"><span class="ticket-key">Lời nhắn</span><span class="ticket-val" id="summaryNote">—</span></div>
+        <div class="ticket-row"><span class="ticket-key">Độ khó nút Không</span><span class="ticket-val" id="summaryDodges">0 lần bấm hụt</span></div>
+      </div>
+      <div class="ticket-actions">
+        <button type="button" class="btn-copy" id="btnCopyInvite">Sao chép tin nhắn gửi lại</button>
+        <button type="button" class="btn-reset" id="btnStartOver">Chọn lại</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button type="button" class="admin-corner-btn" id="adminCornerBtn" title="Khu vực Admin">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+</button>
+
+<div class="modal-backdrop" id="adminModal">
+  <div class="admin-modal">
+    <div class="admin-header">
+      <div class="admin-title-group">
+        <h3>Quản lý lịch hẹn</h3>
+        <p id="adminSubtitle">Chỉ Admin mới xem được danh sách đã chốt</p>
+      </div>
+      <button type="button" class="btn-close-modal" id="closeAdminModal">✕</button>
+    </div>
+    <div class="admin-login-box" id="adminLoginView">
+      <p style="font-size:13.5px;color:var(--text-muted)">Nhập mật khẩu Admin để xem lịch sử các kèo đã chốt</p>
+      <div class="pw-input-wrap">
+        <input type="password" inputmode="numeric" class="pw-input" id="adminPwInput" placeholder="••••" autocomplete="off" />
+        <button type="button" class="btn-toggle-pw" id="togglePwBtn">👁</button>
+      </div>
+      <div class="pw-error" id="adminPwError"></div>
+      <button type="button" class="btn-admin-primary" id="adminLoginBtn">Mở khóa lịch sử</button>
+    </div>
+    <div id="adminDashboardView" style="display:none;flex-direction:column;overflow:hidden;flex:1">
+      <div class="admin-toolbar">
+        <span class="admin-stats" id="adminCountBadge">0 lịch hẹn</span>
+        <div class="admin-toolbar-actions">
+          <button type="button" class="btn-mini-outline" id="copyInviteLinkBtn">Copy link mời</button>
+          <button type="button" class="btn-mini-outline btn-mini-danger" id="clearAllHistoryBtn">Xóa hết</button>
+          <button type="button" class="btn-mini-outline" id="adminLogoutBtn">Khóa lại</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminHistoryList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD="1245",STORAGE_KEY="eazo_date_history_v1";
+const screens={ask:document.getElementById("screenAsk"),confirmed:document.getElementById("screenConfirmed"),plan:document.getElementById("screenPlan"),summary:document.getElementById("screenSummary")};
+const mainCard=document.getElementById("mainCard"),askActions=document.getElementById("askActions"),btnYes=document.getElementById("btnYes"),btnNo=document.getElementById("btnNo"),teaseText=document.getElementById("teaseText"),btnToPlan=document.getElementById("btnToPlan");
+const dateTrigger=document.getElementById("dateTrigger"),timeTrigger=document.getElementById("timeTrigger"),dateDisplayText=document.getElementById("dateDisplayText"),timeDisplayText=document.getElementById("timeDisplayText"),dateDrawer=document.getElementById("dateDrawer"),timeDrawer=document.getElementById("timeDrawer"),calMonthTitle=document.getElementById("calMonthTitle"),calDaysGrid=document.getElementById("calDaysGrid"),calHintText=document.getElementById("calHintText"),hourScroll=document.getElementById("hourScroll"),minuteScroll=document.getElementById("minuteScroll"),timeHintText=document.getElementById("timeHintText");
+const pillBtns=document.querySelectorAll(".pill-btn"),guestNameInput=document.getElementById("guestNameInput"),guestNoteInput=document.getElementById("guestNoteInput"),btnConfirmDetails=document.getElementById("btnConfirmDetails"),submitBtnText=document.getElementById("submitBtnText"),btnCopyInvite=document.getElementById("btnCopyInvite"),btnStartOver=document.getElementById("btnStartOver");
+const topBadge=document.getElementById("topBadge"),adminCornerBtn=document.getElementById("adminCornerBtn"),adminModal=document.getElementById("adminModal"),closeAdminModal=document.getElementById("closeAdminModal"),adminLoginView=document.getElementById("adminLoginView"),adminDashboardView=document.getElementById("adminDashboardView"),adminPwInput=document.getElementById("adminPwInput"),togglePwBtn=document.getElementById("togglePwBtn"),adminPwError=document.getElementById("adminPwError"),adminLoginBtn=document.getElementById("adminLoginBtn"),adminSubtitle=document.getElementById("adminSubtitle"),adminCountBadge=document.getElementById("adminCountBadge"),adminHistoryList=document.getElementById("adminHistoryList"),copyInviteLinkBtn=document.getElementById("copyInviteLinkBtn"),clearAllHistoryBtn=document.getElementById("clearAllHistoryBtn"),adminLogoutBtn=document.getElementById("adminLogoutBtn");
+
+let dodgeCount=0,selectedPlan="",selectedDateISO="",selectedHour="",selectedMinute="",isAdminUnlocked=!1,badgeTapCount=0,badgeTapTimer=null;
+const todayObj=new Date;todayObj.setHours(0,0,0,0);
+let viewYear=todayObj.getFullYear(),viewMonth=todayObj.getMonth();
+const teaseMessages=["Bắt được nút Không nếu cậu có thể.","Suýt nữa thì bấm trúng rồi kìa 😜","Nút Không hôm nay xin nghỉ phép rồi!","Đừng cố nữa mà, nút CÓ ở ngay bên cạnh kìa.","Tốc độ tay nhanh đấy, nhưng chưa đủ đâu~","Chắc chắn là cậu định bấm nhầm đúng không?","Thôi đồng ý đi cho tớ vui nào 💚"];
+
+function showScreen(e){Object.values(screens).forEach(t=>t.classList.remove("active")),screens[e].classList.add("active")}
+function loadBookings(){try{const e=localStorage.getItem(STORAGE_KEY),t=e?JSON.parse(e):[];return Array.isArray(t)?t:[]}catch(e){return[]}}
+function saveBookings(e){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(e))}catch(e){}}
+function addBookingRecord(e){const t=loadBookings();t.unshift(e),saveBookings(t),isAdminUnlocked&&renderAdminHistory()}
+
+function dodgeNoButton(e){
+  e&&e.preventDefault(),dodgeCount++;
+  const t=mainCard.getBoundingClientRect(),n=btnNo.getBoundingClientRect();
+  btnNo.classList.contains("escaped")||(btnNo.style.width=n.width+"px",btnNo.style.left=n.left-t.left+"px",btnNo.style.top=n.top-t.top+"px",mainCard.appendChild(btnNo),btnNo.classList.add("escaped"));
+  const o=18,a=t.width-btnNo.offsetWidth-o,i=t.height-btnNo.offsetHeight-o,s=parseFloat(btnNo.style.left)||0,l=parseFloat(btnNo.style.top)||0;
+  let c,d,r=0;
+  do{c=o+Math.random()*Math.max(20,a-o),d=72+Math.random()*Math.max(20,i-72),r++}while(Math.hypot(c-s,d-l)<95&&r<15);
+  btnNo.style.left=c+"px",btnNo.style.top=d+"px",teaseText.textContent=teaseMessages[Math.min(dodgeCount,teaseMessages.length-1)],btnYes.style.transform=`scale(${Math.min(1+.035*dodgeCount,1.22)})`
+}
+btnNo.addEventListener("mouseenter",dodgeNoButton),btnNo.addEventListener("touchstart",dodgeNoButton,{passive:!1}),btnNo.addEventListener("click",dodgeNoButton);
+
+function spawnHeartBurst(){
+  const e=["💖","💚","💛","💙","💕","🧡"],t=mainCard.getBoundingClientRect();
+  for(let n=0;n<18;n++)setTimeout(()=>{const o=document.createElement("span");o.className="floating-heart",o.textContent=e[n%e.length],o.style.left=t.left+24+Math.random()*(t.width-48)+"px",o.style.top=t.bottom-50-60*Math.random()+"px",document.body.appendChild(o),setTimeout(()=>o.remove(),1850)},55*n)
+}
+btnYes.addEventListener("click",()=>{btnNo.classList.contains("escaped")&&(btnNo.style.display="none"),showScreen("confirmed"),spawnHeartBurst()});
+btnToPlan.addEventListener("click",()=>showScreen("plan"));
+
+function toISODate(e){return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`}
+function formatVietnameseDate(e){if(!e)return"";const[t,n,o]=e.split("-").map(Number),a=new Date(t,n-1,o);return`${["Chủ nhật","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"][a.getDay()]}, ${String(o).padStart(2,"0")}/${String(n).padStart(2,"0")}/${t}`}
+function toggleDrawer(e){
+  if("date"===e){const t=!dateDrawer.classList.contains("open");dateDrawer.classList.toggle("open",t),dateTrigger.classList.toggle("open",t),timeDrawer.classList.remove("open"),timeTrigger.classList.remove("open")}
+  else{const t=!timeDrawer.classList.contains("open");timeDrawer.classList.toggle("open",t),timeTrigger.classList.toggle("open",t),dateDrawer.classList.remove("open"),dateTrigger.classList.remove("open")}
+}
+dateTrigger.addEventListener("click",()=>toggleDrawer("date")),timeTrigger.addEventListener("click",()=>toggleDrawer("time"));
+document.getElementById("closeDateBtn").addEventListener("click",()=>{dateDrawer.classList.remove("open"),dateTrigger.classList.remove("open"),selectedHour&&selectedMinute||toggleDrawer("time")});
+document.getElementById("closeTimeBtn").addEventListener("click",()=>{timeDrawer.classList.remove("open"),timeTrigger.classList.remove("open")});
+
+function selectDate(e){
+  selectedDateISO=e;const[t,n,o]=e.split("-").map(Number);viewYear=t,viewMonth=n-1,dateDisplayText.textContent=formatVietnameseDate(e),dateDisplayText.classList.remove("placeholder");
+  const a=Math.round((new Date(t,n-1,o)-todayObj)/864e5);
+  calHintText.textContent=0===a?"Hẹn ngay hôm nay luôn!":1===a?"Hẹn ngày mai nhé ✨":`Còn ${a} ngày nữa là gặp nhau`,renderCalendar(),updateQuickDateChips(),updateSubmitState()
+}
+function renderCalendar(){
+  calMonthTitle.textContent=`Tháng ${viewMonth+1}, ${viewYear}`,calDaysGrid.innerHTML="";
+  const e=(new Date(viewYear,viewMonth,1).getDay()+6)%7,t=new Date(viewYear,viewMonth+1,0).getDate(),n=toISODate(todayObj);
+  for(let t=0;t<e;t++){const e=document.createElement("span");e.className="cal-day",calDaysGrid.appendChild(e)}
+  for(let e=1;e<=t;e++){
+    const t=new Date(viewYear,viewMonth,e),o=toISODate(t),a=document.createElement("button");
+    a.type="button",a.className="cal-day",a.textContent=e,o===n&&a.classList.add("today"),o===selectedDateISO&&a.classList.add("selected"),t<todayObj&&(a.disabled=!0),a.addEventListener("click",()=>selectDate(o)),calDaysGrid.appendChild(a)
+  }
+}
+document.getElementById("calPrev").addEventListener("click",()=>{--viewMonth<0&&(viewMonth=11,viewYear--),renderCalendar()});
+document.getElementById("calNext").addEventListener("click",()=>{++viewMonth>11&&(viewMonth=0,viewYear++),renderCalendar()});
+function getTargetDateFromChip(e){
+  const t=new Date(todayObj);
+  if(void 0!==e.dataset.offset)return t.setDate(t.getDate()+Number(e.dataset.offset)),toISODate(t);
+  if(void 0!==e.dataset.weekday){let n=(Number(e.dataset.weekday)-t.getDay()+7)%7;return 0===n&&(n=7),t.setDate(t.getDate()+n),toISODate(t)}
+  return""
+}
+function updateQuickDateChips(){document.querySelectorAll("#quickDateRow .quick-chip").forEach(e=>e.classList.toggle("active",getTargetDateFromChip(e)===selectedDateISO))}
+document.querySelectorAll("#quickDateRow .quick-chip").forEach(e=>e.addEventListener("click",()=>selectDate(getTargetDateFromChip(e))));
+
+function buildTimeRoller(){
+  for(let e=0;e<24;e++){const t=String(e).padStart(2,"0"),n=document.createElement("button");n.type="button",n.className="time-item",n.dataset.val=t,n.textContent=t+" giờ",n.addEventListener("click",()=>{selectedHour=t,selectedMinute||(selectedMinute="00"),syncTimeUI()}),hourScroll.appendChild(n)}
+  ["00","15","30","45"].forEach(e=>{const t=document.createElement("button");t.type="button",t.className="time-item",t.dataset.val=e,t.textContent=e+" phút",t.addEventListener("click",()=>{selectedMinute=e,selectedHour||(selectedHour="19"),syncTimeUI()}),minuteScroll.appendChild(t)})
+}
+function getTimePeriodLabel(e){const t=Number(e);return t>=5&&t<11?"Buổi sáng":t>=11&&t<14?"Buổi trưa":t>=14&&t<18?"Buổi chiều":t>=18&&t<22?"Buổi tối":"Đêm muộn"}
+function syncTimeUI(){
+  hourScroll.querySelectorAll(".time-item").forEach(e=>e.classList.toggle("selected",e.dataset.val===selectedHour)),minuteScroll.querySelectorAll(".time-item").forEach(e=>e.classList.toggle("selected",e.dataset.val===selectedMinute));
+  if(selectedHour&&selectedMinute){const e=`${selectedHour}:${selectedMinute}`,t=getTimePeriodLabel(selectedHour);timeDisplayText.textContent=`${e} (${t})`,timeDisplayText.classList.remove("placeholder"),timeHintText.textContent=`Đã chọn lúc ${e} • ${t}`,document.querySelectorAll("#quickTimeRow .quick-chip").forEach(t=>t.classList.toggle("active",t.dataset.time===e))}
+  updateSubmitState()
+}
+document.querySelectorAll("#quickTimeRow .quick-chip").forEach(e=>e.addEventListener("click",()=>{const[t,n]=e.dataset.time.split(":");selectedHour=t,selectedMinute=n,syncTimeUI()}));
+renderCalendar(),buildTimeRoller();
+
+pillBtns.forEach(e=>e.addEventListener("click",()=>{pillBtns.forEach(e=>e.classList.remove("selected")),e.classList.add("selected"),selectedPlan=e.dataset.plan,updateSubmitState()}));
+function updateSubmitState(){const e=Boolean(selectedDateISO&&selectedHour&&selectedMinute&&selectedPlan);btnConfirmDetails.classList.toggle("ready",e),submitBtnText.textContent=e?"Chốt kèo này! ✨":"Chọn ngày, giờ & kế hoạch ✍️"}
+
+btnConfirmDetails.addEventListener("click",()=>{
+  if(!selectedDateISO||!selectedHour||!selectedMinute||!selectedPlan)return btnConfirmDetails.classList.remove("shake"),void btnConfirmDetails.offsetWidth,void btnConfirmDetails.classList.add("shake");
+  const e=formatVietnameseDate(selectedDateISO),t=`${selectedHour}:${selectedMinute} (${getTimePeriodLabel(selectedHour)})`,n=guestNameInput.value.trim(),o=guestNoteInput.value.trim();
+  const a=document.getElementById("summaryGuestRow");n?(a.style.display="flex",document.getElementById("summaryGuest").textContent=n):a.style.display="none";
+  const i=document.getElementById("summaryNoteRow");o?(i.style.display="flex",document.getElementById("summaryNote").textContent=o):i.style.display="none";
+  document.getElementById("summaryDate").textContent=e,document.getElementById("summaryTime").textContent=t,document.getElementById("summaryPlan").textContent=selectedPlan,document.getElementById("summaryDodges").textContent=0===dodgeCount?"Đồng ý ngay lập tức 💘":`${dodgeCount} lần bấm hụt nút Không`;
+  const s=new Date,l=`${String(s.getHours()).padStart(2,"0")}:${String(s.getMinutes()).padStart(2,"0")} • ${String(s.getDate()).padStart(2,"0")}/${String(s.getMonth()+1).padStart(2,"0")}/${s.getFullYear()}`;
+  addBookingRecord({id:"date_"+Date.now(),guestName:n||"Người ấy bí ẩn",date:e,time:t,plan:selectedPlan,note:o,dodges:dodgeCount,status:"confirmed",createdAt:l}),dateDrawer.classList.remove("open"),timeDrawer.classList.remove("open"),showScreen("summary"),spawnHeartBurst()
+});
+
+btnCopyInvite.addEventListener("click",()=>{
+  const e=document.getElementById("summaryDate").textContent,t=document.getElementById("summaryTime").textContent,n=guestNameInput.value.trim(),o=guestNoteInput.value.trim();
+  let a="💌 Chốt lịch hẹn hò của tụi mình:\n";n&&(a+=`• Người hẹn: ${n}\n`),a+=`• Ngày: ${e}\n• Giờ: ${t}\n• Hoạt động: ${selectedPlan}`,o&&(a+=`\n• Lời nhắn: ${o}`);
+  navigator.clipboard?.writeText(a).then(()=>{const e=btnCopyInvite.textContent;btnCopyInvite.textContent="Đã sao chép! ✓",setTimeout(()=>btnCopyInvite.textContent=e,2e3)}).catch(()=>alert(a))
+});
+
+btnStartOver.addEventListener("click",()=>{
+  dodgeCount=0,selectedPlan="",selectedDateISO="",selectedHour="",selectedMinute="",dateDisplayText.textContent="Chọn ngày...",dateDisplayText.classList.add("placeholder"),timeDisplayText.textContent="Chọn giờ...",timeDisplayText.classList.add("placeholder"),guestNameInput.value="",guestNoteInput.value="",pillBtns.forEach(e=>e.classList.remove("selected")),document.querySelectorAll(".quick-chip").forEach(e=>e.classList.remove("active")),renderCalendar(),syncTimeUI(),updateSubmitState(),btnNo.classList.remove("escaped"),btnNo.style.cssText="",btnYes.style.transform="",teaseText.textContent=teaseMessages[0],askActions.appendChild(btnNo),showScreen("ask")
+});
+
+function openAdminModal(){adminModal.classList.add("open"),adminPwError.textContent="",isAdminUnlocked?showAdminDashboard():(adminLoginView.style.display="flex",adminDashboardView.style.display="none",adminSubtitle.textContent="Chỉ Admin mới xem được danh sách đã chốt",adminPwInput.value="",setTimeout(()=>adminPwInput.focus(),60))}
+function closeAdmin(){adminModal.classList.remove("open")}
+function attemptAdminLogin(){adminPwInput.value.trim()===ADMIN_PASSWORD?(isAdminUnlocked=!0,adminPwError.textContent="",showAdminDashboard()):(adminPwError.textContent="Sai mật khẩu Admin rồi, thử lại nhé!",adminPwInput.classList.remove("shake"),void adminPwInput.offsetWidth,adminPwInput.classList.add("shake"))}
+function showAdminDashboard(){adminLoginView.style.display="none",adminDashboardView.style.display="flex",adminSubtitle.textContent="Lịch sử các cuộc hẹn đã được chốt",renderAdminHistory()}
+function escapeHtml(e){return String(e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function renderAdminHistory(){
+  const e=loadBookings();adminCountBadge.textContent=e.length+" lịch hẹn";
+  if(0===e.length)return void(adminHistoryList.innerHTML='<div class="empty-history">Chưa có lịch hẹn nào được chốt.<br>Khi người ấy bấm chốt kèo, lịch sẽ hiện ở đây!</div>');
+  adminHistoryList.innerHTML=e.map(e=>{const t="pending"!==e.status;return`<div class="history-card"><div class="history-top"><span class="history-guest">💌 ${escapeHtml(e.guestName)}</span><button type="button" class="history-status ${t?"confirmed":"pending"}" data-action="toggle-status" data-id="${escapeHtml(e.id)}">${t?"✓ Đã xác nhận":"⏳ Chờ phản hồi"}</button></div><div class="history-meta"><div><span class="lbl">Ngày:</span> <strong>${escapeHtml(e.date)}</strong></div><div><span class="lbl">Giờ:</span> <strong>${escapeHtml(e.time)}</strong></div><div><span class="lbl">Kế hoạch:</span> <strong>${escapeHtml(e.plan)}</strong></div><div><span class="lbl">Tương tác:</span> ${0===e.dodges?"Đồng ý ngay":escapeHtml(e.dodges)+" lần né Không"}</div></div>${e.note?`<div class="history-note">💬 "${escapeHtml(e.note)}"</div>`:""}<div class="history-footer"><span>Chốt lúc: ${escapeHtml(e.createdAt||"")}</span><div class="history-item-btns"><button type="button" class="link-btn" data-action="copy-item" data-id="${escapeHtml(e.id)}">Sao chép</button><button type="button" class="link-btn del" data-action="delete-item" data-id="${escapeHtml(e.id)}">Xóa</button></div></div></div>`}).join("")
+}
+adminHistoryList.addEventListener("click",e=>{
+  const t=e.target.closest("[data-action]");if(!t)return;
+  const n=t.dataset.action,o=t.dataset.id,a=loadBookings(),i=a.findIndex(e=>e.id===o);if(-1===i)return;
+  if("toggle-status"===n)a[i].status="pending"===a[i].status?"confirmed":"pending",saveBookings(a),renderAdminHistory();
+  else if("delete-item"===n)a.splice(i,1),saveBookings(a),renderAdminHistory();
+  else if("copy-item"===n){const e=a[i];navigator.clipboard?.writeText(`💌 Lịch hẹn với ${e.guestName}:\n• Ngày: ${e.date}\n• Giờ: ${e.time}\n• Kế hoạch: ${e.plan}${e.note?`\n• Lời nhắn: ${e.note}`:""}`).then(()=>{t.textContent="Đã chép ✓",setTimeout(()=>t.textContent="Sao chép",1500)})}
+});
+adminCornerBtn.addEventListener("click",openAdminModal),closeAdminModal.addEventListener("click",closeAdmin),adminModal.addEventListener("click",e=>{e.target===adminModal&&closeAdmin()});
+topBadge.addEventListener("click",()=>{++badgeTapCount,clearTimeout(badgeTapTimer),badgeTapTimer=setTimeout(()=>badgeTapCount=0,1200),badgeTapCount>=5&&(badgeTapCount=0,openAdminModal())});
+adminLoginBtn.addEventListener("click",attemptAdminLogin),adminPwInput.addEventListener("keydown",e=>{"Enter"===e.key&&attemptAdminLogin()}),togglePwBtn.addEventListener("click",()=>{adminPwInput.type="password"===adminPwInput.type?"text":"password"});
+copyInviteLinkBtn.addEventListener("click",()=>{navigator.clipboard?.writeText(window.location.origin+window.location.pathname).then(()=>{const e=copyInviteLinkBtn.textContent;copyInviteLinkBtn.textContent="Đã copy link!",setTimeout(()=>copyInviteLinkBtn.textContent=e,1800)})});
+clearAllHistoryBtn.addEventListener("click",()=>{loadBookings().length&&(saveBookings([]),renderAdminHistory())}),adminLogoutBtn.addEventListener("click",()=>{isAdminUnlocked=!1,openAdminModal()});
+(window.location.search.includes("admin=1")||"#admin"===window.location.hash)&&openAdminModal();
+</script>
+</body>
+</html>
